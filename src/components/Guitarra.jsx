@@ -2,7 +2,7 @@ import { useState } from "react";
 import { db } from "../utils/db";
 
 export default function Guitarra({ guitarra, addCart }) {
-  const { id, name, image, description, price } = guitarra;
+  const { id, name, image, description, price,ite } = guitarra;
 
   
 

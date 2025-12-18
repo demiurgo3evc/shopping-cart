@@ -1,53 +1,9 @@
-import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Guitarra from "./components/Guitarra";
-import { db } from "./utils/db";
+import { useCart } from "./hook/useCart";
 
 function App() {
-
-  const intialCart=()=>{
-    const localStorageCart=localStorage.getItem('cart')
-    return localStorageCart ? JSON.parse(localStorageCart):[]
-  }
-
-  const [guitarras] = useState(db);
-  const [cart, setCart] = useState(intialCart);
-
-  useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
-
-  function addCart(item) {
-    const indexItem = cart.findIndex((g) => g.id == item.id);
-
-    if (indexItem < 0) {
-      item.quantity = 1;
-      setCart([...cart, item]);
-    } else {
-      let newCart = [...cart];
-      if (newCart[indexItem].quantity < 5) {
-        newCart[indexItem].quantity++;
-        setCart(newCart);
-      }
-    }
-    saveLocalStorge();
-  }
-
-  const removeQuantity = (item) => {
-    const indexItem = cart.findIndex((g) => g.id == item.id);
-    let newCart = [...cart];
-    if (newCart[indexItem].quantity > 1) {
-      newCart[indexItem].quantity--;
-      setCart(newCart);
-    }
-  };
-
-  function removeFromCart(item) {
-    setCart((prev) => {
-      return prev.filter((i) => i !== item) ?? [];
-    });
-  }
-
+  const{guitarras,cart,setCart,addCart,removeFromCart,removeQuantity,total}=useCart()
   return (
     <>
       <Header
@@ -56,6 +12,7 @@ function App() {
         removeQuantity={(item) => removeQuantity(item)}
         removeFromCart={(item) => removeFromCart(item)}
         removeAllCart={() => setCart([])}
+        total={total}
       />
 
       <main className="container-xl mt-5">

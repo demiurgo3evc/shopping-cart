@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCart } from "../hook/useCart";
 
 export default function Header({
   carts,
@@ -6,12 +6,10 @@ export default function Header({
   removeQuantity,
   removeFromCart,
   removeAllCart,
+  total
 }) {
-  const total = useMemo(
-    () =>
-      carts.reduce((total, item) => total + item?.price * item?.quantity, 0),
-    [carts]
-  );
+  
+  
 
   return (
     <header className="py-5 header">
@@ -30,7 +28,7 @@ export default function Header({
             <div className="carrito">
               <img
                 className="img-fluid"
-                src="./public/img/carrito.png"
+                src="/img/carrito.png"
                 alt="imagen carrito"
               />
 
